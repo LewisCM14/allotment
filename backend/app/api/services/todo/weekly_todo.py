@@ -738,10 +738,14 @@ class WeeklyTodoUnitOfWork:
 
     def _get_current_week_number(self) -> int:
         """Get the current week number based on today's date."""
-        # Calculate current week number (1-52) based on ISO week date
+        # The application calendar is seeded as fixed MM/DD ranges across 52 weeks.
+        # Use a non-leap-year day-of-year mapping so leap years stay aligned.
         today = datetime.now()
-        iso_calendar = today.isocalendar()
-        return iso_calendar[1]  # Week number
+        month_lengths = (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+        days_before_month = sum(month_lengths[: today.month - 1])
+        day_in_month = min(today.day, month_lengths[today.month - 1])
+        day_of_year = days_before_month + day_in_month
+        return min(((day_of_year - 1) // 7) + 1, 52)
 
     def _to_lifecycle_type(self, value: LifecycleType | str) -> LifecycleType:
         """Coerce a string or enum to LifecycleType safely.
