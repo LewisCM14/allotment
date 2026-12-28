@@ -8,7 +8,8 @@ const requiredString = (message: string) =>
 
 export const loginSchema = z.object({
 	email: requiredString("Email is required")
-		.pipe(z.string().trim().email("Invalid email"))
+		.pipe(z.string().trim())
+		.pipe(z.email("Invalid email"))
 		.transform((s) => s.toLowerCase()),
 	password: requiredString("Password is required").pipe(
 		z.string().min(1, "Password is required"),

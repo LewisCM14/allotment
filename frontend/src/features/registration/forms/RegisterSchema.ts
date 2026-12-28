@@ -5,7 +5,7 @@ export const registerSchema = z
 		email: z
 			.string({ error: "Email is required" })
 			.trim()
-			.email("Invalid email")
+			.pipe(z.email("Invalid email"))
 			.transform((s) => s.toLowerCase()),
 		password: z
 			.string({ error: "Password is required" })
