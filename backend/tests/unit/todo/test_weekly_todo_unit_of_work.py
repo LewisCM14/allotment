@@ -112,9 +112,7 @@ class TestWeeklyTodoUnitOfWork:
         assert uow._get_current_week_number() == 52
 
     @pytest.mark.asyncio
-    async def test_get_current_week_number_maps_2027_01_01_to_week_1(
-        self, uow, mocker
-    ):
+    async def test_get_current_week_number_maps_2027_01_01_to_week_1(self, uow, mocker):
         """Jan 1 should map to week 1 even when ISO week is 53."""
         mock_datetime = mocker.patch("app.api.services.todo.weekly_todo.datetime")
         mock_datetime.now.return_value = datetime(2027, 1, 1)
