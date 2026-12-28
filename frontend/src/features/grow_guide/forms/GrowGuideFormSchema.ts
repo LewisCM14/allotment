@@ -224,7 +224,7 @@ const refinedGrowGuideFormSchema = baseGrowGuideFormSchema
 		if (missing.length === 0) return; // complete
 		for (const m of missing) {
 			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
+				code: "custom",
 				message:
 					"Feed, feed week start and feed frequency must be provided together",
 				path: [m.field],

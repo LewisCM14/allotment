@@ -3,6 +3,7 @@ Unit tests for WeeklyTodoUnitOfWork.
 """
 
 import uuid
+from datetime import datetime
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -98,7 +99,25 @@ class TestWeeklyTodoUnitOfWork:
     async def test_get_current_week_number(self, uow):
         """Test _get_current_week_number returns valid week number."""
         week_number = uow._get_current_week_number()
-        assert 1 <= week_number <= 53  # ISO week can be 53 in some years
+        assert 1 <= week_number <= 52
+
+    @pytest.mark.asyncio
+    async def test_get_current_week_number_maps_2026_12_28_to_week_52(
+        self, uow, mocker
+    ):
+        """Date near year-end should map to week 52."""
+        mock_datetime = mocker.patch("app.api.services.todo.weekly_todo.datetime")
+        mock_datetime.now.return_value = datetime(2026, 12, 28)
+
+        assert uow._get_current_week_number() == 52
+
+    @pytest.mark.asyncio
+    async def test_get_current_week_number_maps_2027_01_01_to_week_1(self, uow, mocker):
+        """Jan 1 should map to week 1 even when ISO week is 53."""
+        mock_datetime = mocker.patch("app.api.services.todo.weekly_todo.datetime")
+        mock_datetime.now.return_value = datetime(2027, 1, 1)
+
+        assert uow._get_current_week_number() == 1
 
     @pytest.mark.asyncio
     async def test_get_week_by_number_success(self, uow, mocker):

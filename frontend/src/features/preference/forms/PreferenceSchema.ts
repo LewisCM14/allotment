@@ -6,8 +6,8 @@ export interface UserPreferencesRead {
 import { z } from "zod";
 
 export const feedPreferenceSchema = z.object({
-	feed_id: z.string().uuid("Invalid feed ID"),
-	day_id: z.string().uuid("Invalid day ID"),
+	feed_id: z.string().pipe(z.uuid("Invalid feed ID")),
+	day_id: z.string().pipe(z.uuid("Invalid day ID")),
 });
 
 export type FeedPreferenceFormData = z.infer<typeof feedPreferenceSchema>;
